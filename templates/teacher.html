@@ -1,0 +1,47 @@
+<div class="container">
+{% extends 'base.html' %}
+{% block body %}
+<h2>Input Teacher Information</h2>
+
+<form action="" method="POST">
+  {% csrf_token %}
+  <label for="fname">Name</label>
+  <input type="text" id="fname" name="name" placeholder="Your name..">
+
+  <label for="lname">Contact</label>
+  <input type="text" id="lname" name="contact" placeholder="Your contact..">
+
+  <label for="lname">Department</label>
+  <input type="text" id="lname" name="department" placeholder="Your department..">
+
+  <label for="lname">University</label>
+  <input type="text" id="lname" name="university" placeholder="Your university..">
+
+  <label for="lname">City</label>
+  <input type="text" id="lname" name="city" placeholder="Your city..">
+  
+  <input type="submit" value="Submit">
+</form>
+
+<h2 style="text-align:center">Teacher Profile Card</h2>
+<div class="container mt-4">
+  <div class="row">
+    {% for row in tcdata %}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <p class="card-text"><strong>Name:</strong> {{ row.name }}</p>
+          <p class="card-text"><strong>Age:</strong> {{ row.contact }}</p>
+          <p class="card-text"><strong>Subject:</strong> {{ row.department }}</p>
+          <p class="card-text"><strong>Contact:</strong> {{ row.university }}</p>
+          <p class="card-text"><strong>City:</strong> {{ row.city }}</p>
+          <a href="#" class="btn btn-primary">Contact</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+  {% endblock body %}
+  </div>
